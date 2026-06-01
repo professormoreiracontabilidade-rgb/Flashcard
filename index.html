@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flashcards - Contas Contábeis</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#ffd6e8;
+    color:#4a1230;
+}
+
+.app{
+    max-width:430px;
+    min-height:100vh;
+    margin:auto;
+    padding:15px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+
+.topo{
+    text-align:center;
+    font-size:18px;
+    font-weight:bold;
+    color:#8a1f55;
+    margin-bottom:12px;
+}
+
+.card{
+    background:#fff;
+    border:5px solid #ff7fbd;
+    border-radius:28px;
+    min-height:68vh;
+    padding:25px 18px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    text-align:center;
+    box-shadow:0 12px 30px rgba(138,31,85,.25);
+}
+
+.emoji{
+    font-size:80px;
+    margin-bottom:15px;
+}
+
+.tipo{
+    font-size:22px;
+    font-weight:bold;
+    background:#ffe4f1;
+    color:#8a1f55;
+    padding:10px;
+    border-radius:16px;
+    margin-bottom:15px;
+}
+
+.conta{
+    font-size:34px;
+    font-weight:bold;
+    color:#4a1230;
+    line-height:1.15;
+    margin-bottom:18px;
+}
+
+.classificacao{
+    font-size:29px;
+    font-weight:bold;
+    color:#d63384;
+    line-height:1.25;
+    margin-bottom:15px;
+}
+
+.dica{
+    font-size:22px;
+    font-weight:bold;
+    line-height:1.35;
+    background:#fff0f7;
+    padding:14px;
+    border-radius:18px;
+    color:#6b1743;
+}
+
+.botoes{
+    display:flex;
+    gap:8px;
+    margin-top:14px;
+}
+
+button{
+    flex:1;
+    border:none;
+    border-radius:16px;
+    padding:15px 5px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    background:#ff7fbd;
+    color:white;
+}
+
+button:active{
+    transform:scale(.96);
+}
+
+.rodape{
+    text-align:center;
+    font-size:15px;
+    font-weight:bold;
+    color:#8a1f55;
+    margin-top:14px;
+    line-height:1.35;
+}
+
+@media(max-width:380px){
+    .conta{font-size:30px}
+    .classificacao{font-size:25px}
+    .dica{font-size:20px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<div>
+    <div class="topo" id="contador"></div>
+
+    <div class="card">
+        <div class="emoji" id="emoji"></div>
+        <div class="tipo" id="tipo"></div>
+        <div class="conta" id="conta"></div>
+        <div class="classificacao" id="classificacao"></div>
+        <div class="dica" id="dica"></div>
+    </div>
+
+    <div class="botoes">
+        <button onclick="voltar()">⬅️ Voltar</button>
+        <button onclick="reiniciar()">🔄 Reiniciar</button>
+        <button onclick="avancar()">Seguir ➡️</button>
+    </div>
+</div>
+
+<div class="rodape">
+Curso de Contabilidade Professor Moreira<br>
+WhatsApp 61 98532-3574
+</div>
+
+</div>
+
+<script>
+const cards = [
+{e:"📊",t:"INTRODUÇÃO",c:"CONTAS CONTÁBEIS",cl:"Flashcards para memorização",d:"Passe card por card e memorize a classificação das principais contas."},
+
+{e:"💰",t:"ATIVO CIRCULANTE",c:"Caixa",cl:"Disponibilidades",d:"Dinheiro disponível imediatamente."},
+{e:"🏦",t:"ATIVO CIRCULANTE",c:"Bancos",cl:"Disponibilidades",d:"Conta bancária da empresa."},
+{e:"💵",t:"ATIVO CIRCULANTE",c:"Caixa e Equivalentes de Caixa",cl:"Disponibilidades",d:"Grupo mais líquido do ativo."},
+{e:"💳",t:"ATIVO CIRCULANTE",c:"Aplicações Financeiras de Curto Prazo",cl:"Ativo Circulante",d:"Aplicações resgatáveis no curto prazo."},
+{e:"🧾",t:"ATIVO CIRCULANTE",c:"Clientes",cl:"Contas a Receber",d:"Direito de receber de clientes."},
+{e:"🧾",t:"ATIVO CIRCULANTE",c:"Duplicatas a Receber",cl:"Contas a Receber",d:"Direito decorrente de venda a prazo."},
+{e:"🤝",t:"ATIVO CIRCULANTE",c:"Adiantamento a Fornecedores",cl:"Outros Créditos",d:"A empresa pagou antes e tem direito a receber bens ou serviços."},
+{e:"👷",t:"ATIVO CIRCULANTE",c:"Adiantamento de Salários",cl:"Outros Créditos",d:"Valor antecipado ao empregado."},
+{e:"🏛️",t:"ATIVO CIRCULANTE",c:"Tributos a Recuperar",cl:"Outros Créditos",d:"Direito de compensar ou recuperar tributos."},
+{e:"📦",t:"ATIVO CIRCULANTE",c:"Estoques",cl:"Ativo Circulante",d:"Bens destinados à venda ou consumo."},
+{e:"🛒",t:"ATIVO CIRCULANTE",c:"Mercadorias",cl:"Estoques",d:"Bens comprados para revenda."},
+{e:"🚗",t:"ATIVO CIRCULANTE",c:"Veículos para Venda",cl:"Estoques",d:"Se a empresa vende veículos, eles são estoque."},
+{e:"📅",t:"ATIVO CIRCULANTE",c:"Seguros Antecipados",cl:"Despesas Antecipadas",d:"Pagamento antes do consumo do serviço."},
+{e:"📅",t:"ATIVO CIRCULANTE",c:"Aluguéis Antecipados",cl:"Despesas Antecipadas",d:"Direito de usar o imóvel futuramente."},
+
+{e:"⏳",t:"ATIVO NÃO CIRCULANTE",c:"Clientes acima de 360 dias",cl:"ARLP",d:"Direito realizável após o curto prazo."},
+{e:"⚖️",t:"ATIVO NÃO CIRCULANTE",c:"Depósitos Judiciais",cl:"ARLP",d:"Valor depositado em juízo."},
+{e:"👤",t:"ATIVO NÃO CIRCULANTE",c:"Empréstimos a Sócios",cl:"ARLP",d:"Empréstimo a sócio fica no ARLP, mesmo com prazo curto."},
+{e:"🏢",t:"ATIVO NÃO CIRCULANTE",c:"Empréstimos a Coligadas",cl:"ARLP",d:"Vai para ARLP, mesmo que vença em poucos dias."},
+{e:"🏢",t:"ATIVO NÃO CIRCULANTE",c:"Investimentos em Coligadas",cl:"Investimentos",d:"Participação societária permanente."},
+{e:"📈",t:"ATIVO NÃO CIRCULANTE",c:"Participações Societárias Permanentes",cl:"Investimentos",d:"Participações mantidas com intenção permanente."},
+{e:"⭐",t:"ATIVO NÃO CIRCULANTE",c:"Goodwill",cl:"Investimentos",d:"Ágio por rentabilidade futura."},
+{e:"🏠",t:"ATIVO NÃO CIRCULANTE",c:"Propriedade para Investimento",cl:"Investimentos",d:"Imóvel mantido para aluguel ou valorização."},
+
+{e:"🏭",t:"ATIVO NÃO CIRCULANTE",c:"Máquinas",cl:"Imobilizado",d:"Bem usado na atividade da empresa."},
+{e:"🚚",t:"ATIVO NÃO CIRCULANTE",c:"Veículos de Uso",cl:"Imobilizado",d:"Veículo utilizado pela empresa."},
+{e:"🪑",t:"ATIVO NÃO CIRCULANTE",c:"Móveis e Utensílios",cl:"Imobilizado",d:"Bem corpóreo usado na atividade."},
+{e:"💻",t:"ATIVO NÃO CIRCULANTE",c:"Computadores",cl:"Imobilizado",d:"Equipamentos usados pela empresa."},
+
+{e:"💡",t:"ATIVO NÃO CIRCULANTE",c:"Marcas",cl:"Intangível",d:"Ativo sem substância física."},
+{e:"💡",t:"ATIVO NÃO CIRCULANTE",c:"Patentes",cl:"Intangível",d:"Direito incorpóreo controlado pela empresa."},
+{e:"💻",t:"ATIVO NÃO CIRCULANTE",c:"Softwares",cl:"Intangível",d:"Ativo intangível quando controlado pela entidade."},
+
+{e:"➖",t:"RETIFICADORA DO ATIVO",c:"Depreciação Acumulada",cl:"Reduz o Imobilizado",d:"Conta de natureza credora."},
+{e:"➖",t:"RETIFICADORA DO ATIVO",c:"Amortização Acumulada",cl:"Reduz o Intangível",d:"Conta de natureza credora."},
+{e:"➖",t:"RETIFICADORA DO ATIVO",c:"PCLD",cl:"Reduz Clientes",d:"Hoje: perdas estimadas com créditos de liquidação duvidosa."},
+
+{e:"📌",t:"PASSIVO CIRCULANTE",c:"Fornecedores",cl:"Obrigação de Curto Prazo",d:"Dívida com fornecedores."},
+{e:"👷",t:"PASSIVO CIRCULANTE",c:"Salários a Pagar",cl:"Obrigação de Curto Prazo",d:"Salário devido aos empregados."},
+{e:"💸",t:"PASSIVO CIRCULANTE",c:"Despesas a Pagar",cl:"Obrigação de Curto Prazo",d:"Despesa incorrida e ainda não paga."},
+{e:"🏦",t:"PASSIVO CIRCULANTE",c:"Empréstimos de Curto Prazo",cl:"Passivo Circulante",d:"Obrigação exigível até o término do exercício seguinte."},
+{e:"🙋",t:"PASSIVO CIRCULANTE",c:"Adiantamento de Clientes",cl:"Passivo Circulante",d:"Cliente pagou antes; a empresa tem obrigação."},
+{e:"⚠️",t:"PASSIVO CIRCULANTE",c:"Receita Antecipada",cl:"Passivo Circulante",d:"Cuidado: ainda não é receita. É obrigação."},
+{e:"🛡️",t:"PASSIVO CIRCULANTE",c:"Provisão para Garantias",cl:"Passivo Circulante",d:"Obrigação estimada."},
+
+{e:"🕰️",t:"PASSIVO NÃO CIRCULANTE",c:"Dívidas de Longo Prazo",cl:"PNC",d:"Obrigação após o término do exercício seguinte."},
+{e:"🏦",t:"PASSIVO NÃO CIRCULANTE",c:"Financiamentos de Longo Prazo",cl:"PNC",d:"Exigível no longo prazo."},
+{e:"🏛️",t:"PASSIVO NÃO CIRCULANTE",c:"Impostos Diferidos Passivos",cl:"PNC",d:"Obrigação fiscal futura."},
+
+{e:"🏛️",t:"PATRIMÔNIO LÍQUIDO",c:"Capital Social",cl:"PL",d:"Valor investido pelos sócios."},
+{e:"📄",t:"PATRIMÔNIO LÍQUIDO",c:"Ações Ordinárias",cl:"PL",d:"Representam participação no capital."},
+{e:"📄",t:"PATRIMÔNIO LÍQUIDO",c:"Ações Preferenciais",cl:"PL",d:"Também integram o capital próprio."},
+{e:"🏦",t:"PATRIMÔNIO LÍQUIDO",c:"Reservas de Capital",cl:"PL",d:"Reserva integrante do patrimônio líquido."},
+{e:"💰",t:"PATRIMÔNIO LÍQUIDO",c:"Reservas de Lucros",cl:"PL",d:"Lucros retidos pela empresa."},
+{e:"📊",t:"PATRIMÔNIO LÍQUIDO",c:"Ajustes de Avaliação Patrimonial Credor",cl:"PL",d:"Saldo credor aumenta o PL."},
+
+{e:"➖",t:"RETIFICADORA DO PL",c:"Ações em Tesouraria",cl:"Reduz o PL",d:"Conta de natureza devedora."},
+{e:"➖",t:"RETIFICADORA DO PL",c:"Prejuízos Acumulados",cl:"Reduz o PL",d:"Saldo devedor no Patrimônio Líquido."},
+{e:"➖",t:"RETIFICADORA DO PL",c:"Ajustes de Avaliação Patrimonial Devedor",cl:"Reduz o PL",d:"Saldo devedor é retificadora do PL."},
+
+{e:"📈",t:"RECEITA",c:"Receita de Vendas",cl:"Conta de Resultado",d:"Receita aumenta o Patrimônio Líquido."},
+{e:"🏠",t:"RECEITA",c:"Aluguéis Ativos",cl:"Receita",d:"Aluguel recebido ou a receber."},
+{e:"💹",t:"RECEITA",c:"Juros Ativos",cl:"Receita",d:"Juros ganhos pela empresa."},
+
+{e:"📉",t:"DESPESA",c:"Aluguéis Passivos",cl:"Despesa",d:"Aluguel pago ou a pagar."},
+{e:"💸",t:"DESPESA",c:"Juros Passivos",cl:"Despesa",d:"Juros devidos pela empresa."},
+
+{e:"🥇",t:"REGRA FINAL",c:"Ativo, Passivo e PL",cl:"Memorize!",d:"Ativo = bens e direitos. Passivo = obrigações. PL = capital próprio."}
+];
+
+let atual = 0;
+
+function mostrar(){
+    const card = cards[atual];
+
+    document.getElementById("contador").innerHTML =
+    "Card " + (atual + 1) + " de " + cards.length;
+
+    document.getElementById("emoji").innerHTML = card.e;
+    document.getElementById("tipo").innerHTML = card.t;
+    document.getElementById("conta").innerHTML = card.c;
+    document.getElementById("classificacao").innerHTML = card.cl;
+    document.getElementById("dica").innerHTML = card.d;
+}
+
+function avancar(){
+    if(atual < cards.length - 1){
+        atual++;
+        mostrar();
+    }
+}
+
+function voltar(){
+    if(atual > 0){
+        atual--;
+        mostrar();
+    }
+}
+
+function reiniciar(){
+    atual = 0;
+    mostrar();
+}
+
+document.addEventListener("keydown", function(e){
+    if(e.key === "ArrowRight") avancar();
+    if(e.key === "ArrowLeft") voltar();
+});
+
+mostrar();
+</script>
+
+</body>
+</html>
